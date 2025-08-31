@@ -1,0 +1,94 @@
+{
+  "description": "Flow de exemplo - Chat simples com OpenAI",
+  "name": "exemplo_chat_openai",
+  "data": {
+    "edges": [
+      {
+        "id": "edge_1",
+        "source": "chatInput_1",
+        "target": "openAI_1",
+        "sourceHandle": "text",
+        "targetHandle": "input"
+      },
+      {
+        "id": "edge_2",
+        "source": "openAI_1",
+        "target": "chatOutput_1",
+        "sourceHandle": "text",
+        "targetHandle": "text"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "chatInput_1",
+        "type": "genericNode",
+        "position": { "x": 100, "y": 200 },
+        "data": {
+          "type": "ChatInput",
+          "node": {
+            "base_classes": ["Message"],
+            "display_name": "Chat Input",
+            "description": "Input do usuário para o chat",
+            "template": {
+              "input_value": {
+                "display_name": "Text",
+                "input_types": ["Text"],
+                "type": "str"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "openAI_1",
+        "type": "genericNode", 
+        "position": { "x": 400, "y": 200 },
+        "data": {
+          "type": "OpenAI",
+          "node": {
+            "base_classes": ["BaseLanguageModel"],
+            "display_name": "OpenAI",
+            "description": "Modelo de linguagem OpenAI",
+            "template": {
+              "model_name": {
+                "display_name": "Model Name",
+                "type": "str",
+                "value": "gpt-3.5-turbo"
+              },
+              "openai_api_key": {
+                "display_name": "OpenAI API Key", 
+                "type": "str",
+                "password": true
+              },
+              "temperature": {
+                "display_name": "Temperature",
+                "type": "float",
+                "value": 0.7
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "chatOutput_1",
+        "type": "genericNode",
+        "position": { "x": 700, "y": 200 },
+        "data": {
+          "type": "ChatOutput", 
+          "node": {
+            "base_classes": ["Message"],
+            "display_name": "Chat Output",
+            "description": "Output do chat",
+            "template": {
+              "input_value": {
+                "display_name": "Text",
+                "input_types": ["Text"],
+                "type": "str"
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}
